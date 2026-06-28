@@ -343,8 +343,8 @@ export default function DashboardPage() {
         return {
           ...current,
           type: value,
-          pricingModel: value === "Sell" ? "fixed price" : "per day",
-          deposit: value === "Sell" ? 0 : current.deposit
+          pricingModel: value === "Buy" ? "fixed price" : "per day",
+          deposit: value === "Buy" ? 0 : current.deposit
         };
       }
       return { ...current, [name]: value };
@@ -851,21 +851,44 @@ export default function DashboardPage() {
                       Add up to 5 real photos. You can select multiple at once, or choose more photos again to add them.
                       {listingImageFiles.length ? ` Selected ${listingImageFiles.length}/5.` : ""}
                     </p>
-                    {(listingImageFiles.length || form.imageUrls?.length) ? (
-                      <div className="gallery-preview-row">
-                        {(listingImageFiles.length ? listingImageFiles.map((file) => URL.createObjectURL(file)) : form.imageUrls).map((url, index) => (
-                          <div className="gallery-preview" key={`${url}-${index}`}>
-                            <img alt={`Listing preview ${index + 1}`} src={url} />
-                            <span>{["Front", "Back", "Embroidery", "Size", "Condition"][index] || `Photo ${index + 1}`}</span>
-                            {listingImageFiles.length ? (
-                              <button className="btn btn-outline" onClick={() => handleRemoveListingImage(index)} type="button">
-                                Remove
-                              </button>
-                            ) : null}
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
+                    {(listingImageFiles.length ? listingImageFiles.map((file) => URL.createObjectURL(file)) : form.imageUrls).map((url, index) => (
+  <div className="gallery-preview" key={`${url}-${index}`} style={{ position: "relative" }}>
+    <button
+      onClick={() => {
+        if (listingImageFiles.length) {
+          handleRemoveListingImage(index);
+        } else {
+          setForm((current) => ({
+            ...current,
+            imageUrls: current.imageUrls.filter((_, i) => i !== index)
+          }));
+        }
+      }}
+      type="button"
+      style={{
+        position: "absolute",
+        top: "6px",
+        right: "6px",
+        width: "24px",
+        height: "24px",
+        borderRadius: "50%",
+        background: "rgba(0,0,0,0.6)",
+        color: "#fff",
+        border: "none",
+        cursor: "pointer",
+        fontSize: "14px",
+        display: "grid",
+        placeItems: "center",
+        lineHeight: 1,
+        zIndex: 10
+      }}
+    >
+      ×
+    </button>
+    <img alt={`Listing preview ${index + 1}`} src={url} />
+    <span>{["Front", "Back", "Embroidery", "Size", "Condition"][index] || `Photo ${index + 1}`}</span>
+  </div>
+))}
                   </div>
                   <div className="filter-group">
                     <div className="filter-group-title">Description</div>

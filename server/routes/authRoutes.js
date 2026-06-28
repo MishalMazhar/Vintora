@@ -39,9 +39,7 @@ router.post("/register", async (req, res) => {
       role
     });
 
-    // ── Send welcome email (non-blocking) ──────────────────────────────────
     sendWelcomeEmail({ name: user.name, email: user.email });
-    // ───────────────────────────────────────────────────────────────────────
 
     res.status(201).json({
       token: signToken(user._id),
@@ -61,6 +59,7 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
   try {
+    console.log("Login attempt:", req.body.email);
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -93,6 +92,7 @@ router.post("/login", async (req, res) => {
       }
     });
   } catch (error) {
+    console.error("Login error:", error.message);
     res.status(500).json({ message: "Unable to log in.", error: error.message });
   }
 });
